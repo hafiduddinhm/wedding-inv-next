@@ -10,7 +10,8 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "fix": "eslint . --fix && prettier --write ."
+    "fix": "eslint . --fix && prettier --write .",
+    "photos": "node scripts/convert-photos.js"
   },
   "dependencies": {
     "@emotion/react": "^11.10.6",
