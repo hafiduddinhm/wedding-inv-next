@@ -11,6 +11,8 @@ export const defaultPalette = {
   page: '#D3D0CC', // section background
   card: '#FFFFFF', // cards and light sections
   dark: '#1E1E1E', // text and buttons; keep it dark, buttons use white text
+  // onPage: text placed directly on `page`. Defaults to `dark`; set it to a
+  // light colour when `page` is a strong colour.
 };
 
 // CSS variables, set by Theme from the palette above.
@@ -18,6 +20,7 @@ export const colors = {
   page: 'var(--color-page)',
   card: 'var(--color-card)',
   dark: 'var(--color-dark)',
+  onPage: 'var(--color-on-page)',
 };
 
 // Photo lists for a section, in order of preference. Slideshow uses the
@@ -157,6 +160,7 @@ export const Title = styled.h2.attrs({
 
 export const Card = styled.div`
   background: ${colors.card};
+  color: ${colors.dark};
   border-radius: 36px;
   box-shadow: 0 0 12px rgba(0, 0, 0, 0.35);
   overflow: hidden;

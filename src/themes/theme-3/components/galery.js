@@ -13,6 +13,7 @@ import {Title, colors, useBrokenImages} from './ui';
 const Section = styled.section`
   padding: 48px 10px;
   background: ${colors.card};
+  color: ${colors.dark};
 `;
 
 const Grid = styled.div`

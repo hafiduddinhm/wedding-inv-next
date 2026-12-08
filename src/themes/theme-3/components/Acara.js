@@ -23,6 +23,7 @@ const Section = styled.section`
 const Capsule = styled.div`
   position: relative;
   isolation: isolate;
+  color: ${colors.dark};
   padding: 80px 18px;
   border-radius: 170px;
   box-shadow: 0 0 12px rgba(0, 0, 0, 0.35);

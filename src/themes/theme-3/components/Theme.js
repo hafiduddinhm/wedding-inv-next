@@ -32,6 +32,7 @@ const Palette = createGlobalStyle`
     --color-page: ${({$page}) => $page};
     --color-card: ${({$card}) => $card};
     --color-dark: ${({$dark}) => $dark};
+    --color-on-page: ${({$onPage}) => $onPage};
   }
 `;
 
@@ -53,7 +54,7 @@ const Column = styled.main`
   margin: 0 auto;
   overflow: hidden;
   background: ${colors.page};
-  color: ${colors.dark};
+  color: ${colors.onPage};
 
   p {
     line-height: 1.7;
@@ -129,6 +130,7 @@ const Theme = ({data}) => {
           $page={palette.page}
           $card={palette.card}
           $dark={palette.dark}
+          $onPage={palette.onPage || palette.dark}
         />
         <Page className={inter.className}>
           <AnimatePresence>
