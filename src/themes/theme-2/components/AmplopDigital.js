@@ -12,6 +12,7 @@ import {
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 
 import {useCoupleData} from '@/context/CoupleDataContext';
+import {getBankLogo} from '@/utils/bankLogo';
 import backgroundImage from '../assets/image/bgAmplop.png';
 import ornament from '../assets/image/ornamen2.png';
 
@@ -165,7 +166,23 @@ const AmplopDigital = () => {
                     }}
                   >
                     <img src={ornament} style={styles.img} alt="" />
-                    <h5 style={styles.txt.h5}>{account.bankName}</h5>
+                    {getBankLogo(account) ? (
+                      <img
+                        src={getBankLogo(account)}
+                        alt={account.bankName}
+                        style={{
+                          display: 'block',
+                          maxWidth: '60%',
+                          height: 40,
+                          margin: '0 auto 1vh',
+                          objectFit: 'contain',
+                        }}
+                      />
+                    ) : (
+                      <h5 style={styles.txt.h5}>
+                        {account.bankName}
+                      </h5>
+                    )}
                     <p style={styles.txt.larger}>
                       {account.number}
                       <br />
