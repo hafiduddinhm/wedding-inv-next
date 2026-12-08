@@ -2,10 +2,13 @@ import {useEffect, useRef, useState} from 'react';
 import {AlbumRounded} from '@mui/icons-material';
 import {ThemeProvider, createTheme} from '@mui/material/styles';
 import {AnimatePresence} from 'framer-motion';
-import styled, {keyframes} from 'styled-components';
+import styled, {
+  createGlobalStyle,
+  keyframes,
+} from 'styled-components';
 
 import {CoupleDataProvider} from '@/context/CoupleDataContext';
-import {colors, inter} from './ui';
+import {colors, defaultPalette, inter} from './ui';
 import OpeningModal from './OpeningModal';
 import Home from './Home';
 import Pengantin from './Pengantin';
@@ -22,6 +25,15 @@ import Closing from './Closing';
 const muiTheme = createTheme({
   typography: {fontFamily: inter.style.fontFamily},
 });
+
+// On :root so MUI parts rendered outside the page get the colours too.
+const Palette = createGlobalStyle`
+  :root {
+    --color-page: ${({$page}) => $page};
+    --color-card: ${({$card}) => $card};
+    --color-dark: ${({$dark}) => $dark};
+  }
+`;
 
 const Page = styled.div`
   /* Type scale: every text in the theme uses one of these sizes. */
@@ -76,6 +88,7 @@ const Theme = ({data}) => {
   const [isOpened, setIsOpened] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef(null);
+  const palette = {...defaultPalette, ...data.colors};
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -112,6 +125,11 @@ const Theme = ({data}) => {
   return (
     <ThemeProvider theme={muiTheme}>
       <CoupleDataProvider value={data}>
+        <Palette
+          $page={palette.page}
+          $card={palette.card}
+          $dark={palette.dark}
+        />
         <Page className={inter.className}>
           <AnimatePresence>
             {!isOpened && <OpeningModal onOpen={handleOpen} />}

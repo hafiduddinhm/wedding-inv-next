@@ -34,17 +34,22 @@ const Verse = styled.div`
 const Ayat = () => {
   const data = useCoupleData();
   const [broken, markBroken] = useBrokenImages();
-  const gallery = (data.gallery || []).filter(
-    (src) => src && !broken.includes(src),
-  );
+  // `verseImages` has its own list; the gallery is used when it has no
+  // photo that loads.
+  const photos =
+    [data.verseImages, data.gallery]
+      .map((list) =>
+        (list || []).filter((src) => src && !broken.includes(src)),
+      )
+      .find((list) => list.length > 0) || [];
 
   return (
     <section>
-      {gallery.length > 0 && (
+      {photos.length > 0 && (
         <Strip aria-hidden="true">
           {/* Two copies so the loop restarts without a visible jump. */}
-          <Track $duration={gallery.length * 3}>
-            {[...gallery, ...gallery].map((src, i) => (
+          <Track $duration={photos.length * 3}>
+            {[...photos, ...photos].map((src, i) => (
               <img
                 key={i}
                 src={src}

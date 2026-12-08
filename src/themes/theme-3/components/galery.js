@@ -1,10 +1,5 @@
 import {useState} from 'react';
-import {
-  Dialog,
-  IconButton,
-  ImageList,
-  ImageListItem,
-} from '@mui/material';
+import {Dialog, IconButton} from '@mui/material';
 import {
   ChevronLeftRounded,
   ChevronRightRounded,
@@ -13,24 +8,42 @@ import {
 import styled from 'styled-components';
 
 import {useCoupleData} from '@/context/CoupleDataContext';
-import {Title, useBrokenImages} from './ui';
+import {Title, colors, useBrokenImages} from './ui';
 
 const Section = styled.section`
   padding: 48px 10px;
-  background: #fff;
+  background: ${colors.card};
 `;
 
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+`;
+
+// Width of each tile on the six column grid. A big tile has no ratio of its
+// own: it takes the height of the two small tiles beside it.
+const SHAPES = {
+  big: 'grid-column: span 4; grid-row: span 2;',
+  small: 'grid-column: span 2; aspect-ratio: 2 / 3;',
+  half: 'grid-column: span 3; aspect-ratio: 2 / 3;',
+  full: 'grid-column: span 6; aspect-ratio: 4 / 5;',
+};
+
 const Photo = styled.button`
-  display: block;
-  width: 100%;
+  position: relative;
+  ${({$shape}) => SHAPES[$shape]}
   padding: 0;
   border: 0;
   background: none;
 
   img {
-    display: block;
+    position: absolute;
+    inset: 0;
     width: 100%;
+    height: 100%;
     border-radius: 8px;
+    object-fit: cover;
   }
 `;
 
@@ -50,6 +63,23 @@ const Viewer = styled.div`
   }
 `;
 
+// Repeats every five photos: one big with two small beside it (the big one
+// changes side each time), then two halves. Leftovers at the end are shaped
+// so the grid never has a gap.
+function shapeOf(index, total) {
+  const rest = total % 5;
+  const position = index % 5;
+  if (index >= total - rest) {
+    if (rest === 2) return 'half';
+    // One or four left over: the last photo spans the whole width.
+    if ((rest === 1 || rest === 4) && index === total - 1)
+      return 'full';
+  }
+  if (position > 2) return 'half';
+  const bigPosition = Math.floor(index / 5) % 2;
+  return position === bigPosition ? 'big' : 'small';
+}
+
 const Gallery = () => {
   const data = useCoupleData();
   const [selected, setSelected] = useState(null);
@@ -66,25 +96,24 @@ const Gallery = () => {
   return (
     <Section>
       <Title>Our Gallery</Title>
-      {/* Masonry grid, as in the bambang_endah theme. */}
-      <ImageList variant="masonry" cols={2} gap={10}>
+      <Grid>
         {gallery.map((src, i) => (
-          <ImageListItem key={src}>
-            <Photo
-              type="button"
-              aria-label={`Perbesar foto ${i + 1}`}
-              onClick={() => setSelected(i)}
-            >
-              <img
-                src={src}
-                alt=""
-                loading="lazy"
-                onError={() => markBroken(src)}
-              />
-            </Photo>
-          </ImageListItem>
+          <Photo
+            key={src}
+            type="button"
+            $shape={shapeOf(i, gallery.length)}
+            aria-label={`Perbesar foto ${i + 1}`}
+            onClick={() => setSelected(i)}
+          >
+            <img
+              src={src}
+              alt=""
+              loading="lazy"
+              onError={() => markBroken(src)}
+            />
+          </Photo>
         ))}
-      </ImageList>
+      </Grid>
       <Dialog
         open={selected !== null}
         onClose={() => setSelected(null)}

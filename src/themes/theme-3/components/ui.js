@@ -6,21 +6,26 @@ import styled, {css, keyframes} from 'styled-components';
 
 export const inter = Inter({subsets: ['latin']});
 export const italiana = Italiana({subsets: ['latin'], weight: '400'});
-export const colors = {
-  page: '#D3D0CC',
-  card: '#FFFFFF',
-  dark: '#1E1E1E',
+// A couple can override any of these with `colors` in its data file.
+export const defaultPalette = {
+  page: '#D3D0CC', // section background
+  card: '#FFFFFF', // cards and light sections
+  dark: '#1E1E1E', // text and buttons; keep it dark, buttons use white text
 };
 
-// Returns the first non-empty photo list, so every photo section has a
-// fallback when the couple data does not set one.
+// CSS variables, set by Theme from the palette above.
+export const colors = {
+  page: 'var(--color-page)',
+  card: 'var(--color-card)',
+  dark: 'var(--color-dark)',
+};
+
+// Photo lists for a section, in order of preference. Slideshow uses the
+// first one that has a photo which actually loads.
 export function pickImages(data, key) {
-  const lists = [data[key], data.gallery, [data.heroImage]];
-  for (const list of lists) {
-    const images = list?.filter(Boolean);
-    if (images?.length) return images;
-  }
-  return [];
+  return [data[key], data.gallery, [data.heroImage]].map(
+    (list) => list?.filter(Boolean) || [],
+  );
 }
 
 // Photos that fail to load (wrong path, deleted file).
@@ -105,8 +110,11 @@ const Layer = styled.div`
 export const Slideshow = ({images}) => {
   const [index, setIndex] = useState(0);
   const [broken, markBroken] = useBrokenImages();
-  const usable = images.filter((src) => !broken.includes(src));
-  const list = images.join('|');
+  const usable =
+    images
+      .map((group) => group.filter((src) => !broken.includes(src)))
+      .find((group) => group.length > 0) || [];
+  const list = [...new Set(images.flat())].join('|');
 
   // Background images report no errors, so check each one separately.
   useEffect(() => {

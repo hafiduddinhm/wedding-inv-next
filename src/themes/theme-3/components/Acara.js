@@ -11,6 +11,7 @@ import {
   Title,
   italiana,
   pickImages,
+  colors,
 } from './ui';
 
 const Section = styled.section`
@@ -21,10 +22,21 @@ const Section = styled.section`
 
 const Capsule = styled.div`
   position: relative;
+  isolation: isolate;
   padding: 80px 18px;
   border-radius: 170px;
-  background: rgba(255, 255, 255, 0.72);
   box-shadow: 0 0 12px rgba(0, 0, 0, 0.35);
+
+  /* See-through card colour behind the content. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: ${colors.card};
+    opacity: 0.72;
+  }
 `;
 
 const BigDate = styled.div`

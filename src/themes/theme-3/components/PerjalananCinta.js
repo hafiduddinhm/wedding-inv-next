@@ -16,6 +16,11 @@ const StoryCard = styled(Card)`
     margin: 22px 0 10px;
     font-size: var(--fs-body);
   }
+
+  /* Keeps the line breaks (\\n) written in the story text. */
+  p {
+    white-space: pre-line;
+  }
 `;
 
 const Photo = styled.div`

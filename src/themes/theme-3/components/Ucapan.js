@@ -42,7 +42,7 @@ const Comment = styled(motion.article)`
   margin-bottom: 12px;
   padding: 14px 16px;
   border-radius: 10px;
-  background: #fff;
+  background: ${colors.card};
   box-shadow: 0 2px 2px rgba(0, 0, 0, 0.1);
   color: ${colors.dark};
   font-size: var(--fs-body);
@@ -216,7 +216,10 @@ const Ucapan = () => {
               marginTop: '15px',
               backgroundColor: colors.dark,
               color: '#fff',
-              '&:hover': {backgroundColor: '#3a3a3a'},
+              '&:hover': {
+                backgroundColor: colors.dark,
+                opacity: 0.85,
+              },
               '&.Mui-disabled': {
                 backgroundColor: '#8a8a8a',
                 color: '#d6d6d6',
