@@ -14,9 +14,10 @@ const data = {
 
   // Theme colours (hex). Remove a line to use the theme default.
   colors: {
-    page: '#ca8486', // section background
+    page: '#c98385', // section background
     card: '#f4e2d6', // cards and gallery background
     dark: '#682125', // text and buttons; buttons use white text on it
+    onPage: '#f4e2d6', // text directly on the page background
   },
 
   bride: {
