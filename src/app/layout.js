@@ -1,6 +1,7 @@
 import './globals.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import {Analytics} from '@vercel/analytics/react';
+import AutoPauseAudio from '@/utils/AutoPauseAudio';
 
 export const metadata = {
   metadataBase: new URL('https://menghitunghari2.vercel.app'),
@@ -54,6 +55,7 @@ export default function RootLayout({children}) {
         />
       </head>
       <body>
+        <AutoPauseAudio />
         {children}
         <Analytics />
       </body>
