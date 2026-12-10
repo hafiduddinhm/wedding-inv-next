@@ -144,7 +144,8 @@ const Theme = ({data}) => {
             {data.liveStreaming?.link && <LiveStreaming />}
             {data.story?.length > 0 && <PerjalananCinta />}
             {data.gallery?.length > 0 && <Gallery />}
-            {data.accounts?.length > 0 && <AmplopDigital />}
+            {(data.accounts?.length > 0 ||
+              data.giftAddress?.recipient) && <AmplopDigital />}
             <Ucapan />
             <Closing />
           </Column>

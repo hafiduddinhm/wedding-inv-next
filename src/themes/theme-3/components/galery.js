@@ -5,6 +5,7 @@ import {
   ChevronRightRounded,
   CloseRounded,
 } from '@mui/icons-material';
+import {motion} from 'framer-motion';
 import styled from 'styled-components';
 
 import {useCoupleData} from '@/context/CoupleDataContext';
@@ -12,6 +13,7 @@ import {Title, colors, useBrokenImages} from './ui';
 
 const Section = styled.section`
   padding: 48px 10px;
+  overflow-x: hidden;
   background: ${colors.card};
   color: ${colors.dark};
 `;
@@ -31,7 +33,7 @@ const SHAPES = {
   full: 'grid-column: span 6; aspect-ratio: 4 / 5;',
 };
 
-const Photo = styled.button`
+const Photo = styled(motion.button)`
   position: relative;
   ${({$shape}) => SHAPES[$shape]}
   padding: 0;
@@ -81,6 +83,23 @@ function shapeOf(index, total) {
   return position === bigPosition ? 'big' : 'small';
 }
 
+// Which side of the grid a photo sits on (-1 left, 1 right, 0 full width),
+// so it can slide in from that side. Mirrors the layout of shapeOf.
+function sideOf(index, total) {
+  const shape = shapeOf(index, total);
+  if (shape === 'full') return 0;
+  const rest = total % 5;
+  if (shape === 'half') {
+    const first =
+      rest === 2 && index >= total - 2
+        ? index === total - 2
+        : index % 5 === 3;
+    return first ? -1 : 1;
+  }
+  const bigOnRight = Math.floor(index / 5) % 2 === 1;
+  return (shape === 'big') === bigOnRight ? 1 : -1;
+}
+
 const Gallery = () => {
   const data = useCoupleData();
   const [selected, setSelected] = useState(null);
@@ -103,6 +122,14 @@ const Gallery = () => {
             key={src}
             type="button"
             $shape={shapeOf(i, gallery.length)}
+            initial={{
+              opacity: 0,
+              x: sideOf(i, gallery.length) * 60,
+              y: sideOf(i, gallery.length) ? 0 : 40,
+            }}
+            whileInView={{opacity: 1, x: 0, y: 0}}
+            viewport={{once: true, amount: 0.15}}
+            transition={{duration: 1.5}}
             aria-label={`Perbesar foto ${i + 1}`}
             onClick={() => setSelected(i)}
           >

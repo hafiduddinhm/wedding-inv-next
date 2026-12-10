@@ -5,6 +5,7 @@ import {Card, FadeUp, Title, italiana, useBrokenImages} from './ui';
 
 const Section = styled.section`
   padding: 40px 12px;
+  overflow-x: hidden;
 `;
 
 const StoryCard = styled(Card)`
@@ -80,8 +81,8 @@ const PerjalananCinta = () => {
   return (
     <Section>
       <Title>Love Story</Title>
-      {story.map((item) => (
-        <FadeUp key={item.title}>
+      {story.map((item, index) => (
+        <FadeUp key={item.title} fromX={index % 2 === 0 ? -80 : 80}>
           <StoryCard>
             <StoryHead item={item} />
             <h4>{item.date || item.year}</h4>

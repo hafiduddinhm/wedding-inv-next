@@ -9,7 +9,7 @@ const data = {
   title: 'Pitaloka & Indi Wedding',
   shortNames: 'Pitaloka & Indi',
   description: 'Selasa, 22 Desember 2026',
-  ogImage: photo(18),
+  ogImage: photo(2),
   heroImage: photo(26),
 
   // Theme colours (hex). Remove a line to use the theme default.
@@ -136,6 +136,15 @@ const data = {
     },
   ],
 
+  // Physical gift delivery. Hidden until `recipient` is filled in.
+  giftAddress: {
+    recipient: 'PITALOKA SALSABILA',
+    phone: '0857-9276-2715',
+    address:
+      'Kp. Warunglega, RT 001 RW 006 Desa Tanjunglaya Kec. Cikancung Kab. Bandung',
+    link: 'https://maps.app.goo.gl/csTFnoM9EG2TvKq69', // e.g. Google Maps URL
+  },
+
   // Footer credit. Add one entry per collaborator; without `logo` the
   // name is shown as text.
   madeWith: [
@@ -148,7 +157,7 @@ const data = {
 
   rsvpEndpoint: 'https://wedding-inv-be.vercel.app/pitaloka_indi',
   audioUrl:
-    'https://f005.backblazeb2.com/file/menghitunghari-music/beautiful_in_white.mp3',
+    'https://f005.backblazeb2.com/b2api/v1/b2_download_file_by_id?fileId=4_za2e91be36419d72d827d081b_f1174847291be2af6_d20261210_m123423_c005_v0501055_t0037_u01796906063162',
 };
 
 export default data;

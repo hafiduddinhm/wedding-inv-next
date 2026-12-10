@@ -63,12 +63,13 @@ export const SafeImage = ({
   );
 };
 
-export const FadeUp = ({children, delay = 0, ...rest}) => (
+// `fromX` slides in from the side instead (negative = left).
+export const FadeUp = ({children, delay = 0, fromX = 0, ...rest}) => (
   <motion.div
-    initial={{opacity: 0, y: 50}}
-    whileInView={{opacity: 1, y: 0}}
+    initial={{opacity: 0, y: fromX ? 0 : 50, x: fromX}}
+    whileInView={{opacity: 1, y: 0, x: 0}}
     viewport={{once: true, amount: 0.15}}
-    transition={{duration: 0.9, delay}}
+    transition={{duration: 1.5, delay}}
     {...rest}
   >
     {children}

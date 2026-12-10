@@ -1,13 +1,26 @@
 import {useState} from 'react';
-import {ContentCopyRounded} from '@mui/icons-material';
+import {
+  CardGiftcardRounded,
+  ContentCopyRounded,
+  LocationOnRounded,
+  WhatsApp,
+} from '@mui/icons-material';
 import styled from 'styled-components';
 
 import {useCoupleData} from '@/context/CoupleDataContext';
 import {getBankLogo} from '@/utils/bankLogo';
-import {Card, FadeUp, Title, DarkButton, SafeImage} from './ui';
+import {
+  Card,
+  FadeUp,
+  Title,
+  DarkButton,
+  SafeImage,
+  italiana,
+} from './ui';
 
 const Section = styled.section`
   padding: 48px 30px;
+  overflow-x: hidden;
 `;
 
 // Soft grey shapes and a dot pattern, drawn in CSS behind the content.
@@ -109,8 +122,75 @@ const Footer = styled.div`
   }
 `;
 
+const Parcel = styled.div`
+  position: relative;
+  isolation: isolate;
+  margin-top: 24px;
+  padding: 28px 18px 24px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #fdfdfd, #e6eaec);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  line-height: 1.5;
+  text-align: center;
+  font-size: var(--fs-body);
+
+  /* Same dot pattern as the bank cards, in the top-left corner. */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 40%;
+    height: 30%;
+    background: radial-gradient(#fff 2px, transparent 2.5px) 0 0 / 9px
+      9px;
+  }
+
+  p {
+    margin: 0;
+  }
+`;
+
+const ParcelTitle = styled.h3.attrs({className: italiana.className})`
+  margin: 8px 0 14px;
+  font-size: var(--fs-title);
+  font-weight: 400;
+`;
+
+const Divider = styled.hr`
+  width: 48px;
+  margin: 12px auto;
+  border: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.25);
+`;
+
+const PhoneRow = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+
+  button,
+  a {
+    min-width: 0;
+    padding: 4px 12px;
+  }
+`;
+
+// 0857-... becomes 62857..., the format WhatsApp expects.
+const whatsappLink = ({phone, recipient}) => {
+  const number = phone.replace(/\D/g, '').replace(/^0/, '62');
+  const name = recipient.split(' ')[0].toLowerCase();
+  const text = `Halo ${name.charAt(0).toUpperCase()}${name.slice(1)}, aku mau kirim hadiah pernikahan 🎀`;
+  return `https://api.whatsapp.com/send?phone=${number}&text=${encodeURIComponent(text)}`;
+};
+
 const AmplopDigital = () => {
-  const {accounts} = useCoupleData();
+  const {accounts = [], giftAddress} = useCoupleData();
+  const hasParcel = Boolean(giftAddress?.recipient);
   const [copied, setCopied] = useState('');
 
   const copy = async (number) => {
@@ -126,16 +206,19 @@ const AmplopDigital = () => {
 
   return (
     <Section>
-      <FadeUp>
-        <Card style={{padding: '28px 14px 28px'}}>
-          <Title>Wedding Gift</Title>
-          <p>
-            Doa restu Anda merupakan karunia yang sangat berarti bagi
-            kami. Namun jika memberi adalah ungkapan tanda kasih Anda,
-            Anda dapat memberi kado secara cashless.
-          </p>
-          {accounts.map((account) => (
-            <AtmCard key={account.number}>
+      <Card style={{padding: '28px 14px 28px'}}>
+        <Title>Wedding Gift</Title>
+        <p>
+          Doa restu Anda merupakan karunia yang sangat berarti bagi
+          kami. Namun jika memberi adalah ungkapan tanda kasih Anda,
+          Anda dapat memberi kado secara cashless.
+        </p>
+        {accounts.map((account, index) => (
+          <FadeUp
+            key={account.number}
+            fromX={index % 2 === 0 ? -80 : 80}
+          >
+            <AtmCard>
               <Logo>
                 <SafeImage
                   src={getBankLogo(account)}
@@ -162,9 +245,55 @@ const AmplopDigital = () => {
                 </DarkButton>
               </Footer>
             </AtmCard>
-          ))}
-        </Card>
-      </FadeUp>
+          </FadeUp>
+        ))}
+        {hasParcel && (
+          <FadeUp fromX={accounts.length % 2 === 0 ? -80 : 80}>
+            <Parcel>
+              <CardGiftcardRounded fontSize="large" />
+              <ParcelTitle>Kirim Hadiah</ParcelTitle>
+              <p style={{fontWeight: 500}}>{giftAddress.recipient}</p>
+              {giftAddress.phone && (
+                <PhoneRow>
+                  <span>{giftAddress.phone}</span>
+                  <DarkButton
+                    as="a"
+                    href={whatsappLink(giftAddress)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Kirim pesan WhatsApp"
+                    style={{textDecoration: 'none'}}
+                  >
+                    <WhatsApp fontSize="inherit" />
+                  </DarkButton>
+                </PhoneRow>
+              )}
+              {giftAddress.address && (
+                <>
+                  <Divider />
+                  <p>{giftAddress.address}</p>
+                </>
+              )}
+              {giftAddress.link && (
+                <DarkButton
+                  as="a"
+                  href={giftAddress.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'inline-flex',
+                    marginTop: 16,
+                    textDecoration: 'none',
+                  }}
+                >
+                  <LocationOnRounded fontSize="inherit" />
+                  Lihat Lokasi
+                </DarkButton>
+              )}
+            </Parcel>
+          </FadeUp>
+        )}
+      </Card>
     </Section>
   );
 };
