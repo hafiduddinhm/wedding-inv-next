@@ -21,7 +21,7 @@ const data = {
   },
 
   bride: {
-    name: 'Pitaloka Salsabila, Amd.Keb',
+    name: 'Pitaloka Salsabila, A.Md.Keb.',
     nickname: 'Pitaloka',
     parents:
       'Putri Tunggal dari Bpk Uden Hambali & Ibu Heni Nurhaeni',
