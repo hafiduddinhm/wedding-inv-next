@@ -11,4 +11,7 @@ export const themeMap = {
   'theme-2': dynamic(() => import('./theme-2/components/Theme'), {
     ssr: false,
   }),
+  'theme-4': dynamic(() => import('./theme-4/components/Theme'), {
+    ssr: false,
+  }),
 };
